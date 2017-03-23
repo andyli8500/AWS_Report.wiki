@@ -1,6 +1,6 @@
 
-1
+1.
  
-2 
+2. 
 
-3 [[GlusterFS Installation and Configuration Guide]]
+3. [[GlusterFS Installation and Configuration Guide]]
