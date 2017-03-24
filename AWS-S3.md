@@ -12,3 +12,7 @@ The sticky session binds a user session to a particular instance which ensures a
 
 The sticky session period can be signed to determine how long the load balancer should consistently route the requests to the same instance. This period is normally set to the same duration of the application session time (or timeouts). Otherwise, it can be created on your own.
 
+### ELB Access Logs
+Access logs capture detailed information about requests sent to the load balancer. Each log contains info such as the time received, client IP, latencies, request paths, and server responses. These logs can be used to analyze traffic patterns and to troubleshoot issues. 
+
+No extra charge for access log.
