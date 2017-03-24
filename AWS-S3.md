@@ -21,3 +21,13 @@ The access logs use the following format:
 ```
 bucket[/prefix]/AWSLogs/aws-account-id/elasticloadbalancing/region/yyyy/mm/dd/aws-account-id_elasticloadbalancing_region_load-balancer-name_end-time_ip-address_random-string.log
 ```
+
+# HM
+1. ### Write a bash script to list all the objects in your S3 bucket with over 1000 objects
+```
+aws s3 ls s3://jiaxi-training --recursive --human-readable --summarize
+```
+2. ###
+
+3. ###
+4. ### 
