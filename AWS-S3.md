@@ -1,5 +1,5 @@
 # AWS S3
-
+[[Elastic Load Balancing (ELB)]]
 ## Elastic Load Balancing (ELB)
 A classic Elastic Load Balancer routes each request independently to the registered instance with lowest load.
 The session information can be accessed in the `/var/lib/php/sessions` of each instance.
