@@ -162,4 +162,7 @@ Add the following lines in to the `upload.php` file.
 </HTML>
                     
 ```
+To display the image uploaded, put the following / make the following changes:
+```
+```
 4. ### 
