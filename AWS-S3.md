@@ -1,4 +1,6 @@
 # AWS S3
+S3 stores data as "objects" within resources called "buckets". You can store as many objects as you want within a bucket, and write, read, and delete objects in your bucket. The objects can be up to 5 terabytes in size.
+
 + [AWS CLI for S3](http://docs.aws.amazon.com/cli/latest/reference/s3/)
 + [AWS S3 SDK for Java](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/s3/AmazonS3Client.html)
 
