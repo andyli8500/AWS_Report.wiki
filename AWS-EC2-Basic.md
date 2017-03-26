@@ -28,4 +28,9 @@ The frequent used [AWS EC2 CLI Commands](http://docs.aws.amazon.com/cli/latest/r
 + run-instances
 + ...
 
-The API calls to create, modify, delete AWS resources are handled in an __asynchronous__ way
+The API calls to create, modify, delete AWS resources are handled in an __asynchronous__ way. The EC2 services endpoint returns "200 OK" immediately, while sending the API call to the background for processing. If you want to create a bash script to automate the process of creating an AMI and launching a new EC2 instance with the newly created AMI, you might want to use a loop to describe-images until the newly created AMI becomes available.
+
+## IAM Role
+The AWS credentials (access key and secrete key) are stored in a text file, in clear text, in `.aws` folder. This is a security concern, because if a person has SSH access to the EC2 instance then he/she can easily copy your AWS credentials away. If you create an AMI and share your AMI with others, you might leak your AWS credentials without knowing that.
+
+The solution is to associate an IAM Role to your EC2 instance instead of using a set of access key and secret key in clear text. See setup [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) and [attach IAM Role to instances](https://aws.amazon.com/about-aws/whats-new/2017/02/new-attach-an-iam-role-to-your-existing-amazon-ec2-instance/)
