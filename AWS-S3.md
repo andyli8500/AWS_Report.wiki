@@ -68,7 +68,7 @@ Then call the above function in the `main` method, where the args[0] is the name
 test.deleteObjects(args[0]);
 ```
 
-Option 2 (recommended): use `[deleteObjects](http://docs.aws.amazon.com/AmazonS3/latest/dev/DeletingMultipleObjectsUsingJava.html)` in the AWS S3 Java SDK.
+Option 2 (recommended): use [deleteObjects](http://docs.aws.amazon.com/AmazonS3/latest/dev/DeletingMultipleObjectsUsingJava.html) in the AWS S3 Java SDK.
 
 3. ### Modify the code to limit the end user to upload image files only
 Add the following lines in to the `upload.php` file.
