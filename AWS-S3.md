@@ -164,5 +164,18 @@ Add the following lines in to the `upload.php` file.
 ```
 To display the image uploaded, put the following / make the following changes:
 ```
+if (isset($_FILES["fileToUpload"]))
+                {
+                        save_upload_to_s3($s3, $_FILES["fileToUpload"], $bucket);
+                        //echo $_FILES["fileToUpload"]["name"];
+                        $keyname = $_FILES["fileToUpload"]["name"];
+                        $res = $s3->getObject(array(
+                                'Bucket' => $bucket,
+                                'Key'    => $keyname
+                        ));
+                        //header("Content-Type: {$res['ContentType']}");
+                        $img = $res['@metadata']['effectiveUri'];
+                        echo '<img src="' . $img . '" \>';
+                }
 ```
 4. ### 
