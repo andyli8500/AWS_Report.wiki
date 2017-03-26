@@ -14,6 +14,11 @@ $ sudo pip install awscli
 $ aws --version
 aws-cli/1.11.55 Python/2.7.12 Linux/4.4.0-64-generic botocore/1.5.18
 ```
+The following line give the instance id:
+```
+curl http://169.254.169.254/latest/meta-data/instance-id
+```
+
 Be aware of the [Access Keys](https://aws.amazon.com/developers/access-keys/). Access keys are primarily used by AWS for two purposes:
 + Check who sent the API request.
 + Determine if that user is allowed to do what they're asking to do.
@@ -34,3 +39,51 @@ The API calls to create, modify, delete AWS resources are handled in an __asynch
 The AWS credentials (access key and secrete key) are stored in a text file, in clear text, in `.aws` folder. This is a security concern, because if a person has SSH access to the EC2 instance then he/she can easily copy your AWS credentials away. If you create an AMI and share your AMI with others, you might leak your AWS credentials without knowing that.
 
 The solution is to associate an IAM Role to your EC2 instance instead of using a set of access key and secret key in clear text. See setup [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) and [attach IAM Role to instances](https://aws.amazon.com/about-aws/whats-new/2017/02/new-attach-an-iam-role-to-your-existing-amazon-ec2-instance/)
+
+## Interact with AWS EC2 Using Python
+Python uses [boto3](http://boto3.readthedocs.io/en/latest/reference/services/ec2.html#EC2.Client.describe_instances) for interacting with EC2 instances.
+
+## AWS EC2 SDK for Java
+Install Java Development Kit (JDK):
+```shell
+$ sudo add-apt-repository ppa:webupd8team/java
+$ sudo apt update; sudo apt install oracle-java8-installer
+$ javac -version
+javac 1.8.0_121
+$ java -version
+java version "1.8.0_121"
+Java(TM) SE Runtime Environment (build 1.8.0_121-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 25.121-b13, mixed mode)
+```
+
+Then download AWS SDK:
+```
+$ cd ~
+$ wget https://sdk-for-java.amazonwebservices.com/latest/aws-java-sdk.zip
+$ sudo apt-get install zip
+$ unzip aws-java-sdk.zip
+```
+**Note that**, you will get a different version number when you unzip aws-java-sdk.zip.
+
+It is recommended that you put this CLASSPATH definition into your `.bashrc` by adding following line:
+```
+$ export CLASSPATH=~/aws-java-sdk-1.11.98/lib/aws-java-sdk-1.11.98.jar:~/aws-java-sdk-1.11.98/third-party/lib/*:.
+```
+
+Enable logging for debug purposes:
+```
+$ cd ~
+$ wget http://apache.mirror.digitalpacific.com.au/logging/log4j/1.2.17/log4j-1.2.17.zip
+$ unzip log4j-1.2.17.zip
+$ export CLASSPATH=$CLASSPATH:~/apache-log4j-1.2.17/log4j-1.2.17.jar
+```
+Then we will need to have a file called `log4j.properties` in the same folder as your `TestEC2.java` and `TestEC2.class`, with the following content:
+```
+log4j.rootLogger=WARN, A1
+log4j.appender.A1=org.apache.log4j.ConsoleAppender
+log4j.appender.A1.layout=org.apache.log4j.PatternLayout
+log4j.appender.A1.layout.ConversionPattern=%d [%t] %-5p %c -  %m%n
+# Turn on DEBUG logging in com.amazonaws.request to log
+# a summary of requests/responses with AWS request IDs
+log4j.logger.com.amazonaws.request=DEBUG
+```
