@@ -27,7 +27,39 @@ bucket[/prefix]/AWSLogs/aws-account-id/elasticloadbalancing/region/yyyy/mm/dd/aw
 ```
 aws s3 ls s3://jiaxi-training --recursive --human-readable --summarize
 ```
-2. ###
+2. ### Write a Java program to delete all the test objects in your S3 bucket (without deleting the bucket itself)
+```
+public void deleteObjects(String bucket)
+        {
+                try
+                {
+                        System.out.println("Deleting S3 objects from: " + bucket);
+                        ObjectListing object_listing = client.listObjects(bucket);
+                        while(true)
+                        {
+                                for (Iterator<?> iterator = object_listing.getObjectSummaries().iterator(); iterator.hasNext();)
+                                {
+                                        S3ObjectSummary summary = (S3ObjectSummary) iterator.next();
+                                        System.out.println("deleting " + summary.getKey());
+                                        client.deleteObject(bucket, summary.getKey());
+                                }
+
+                                if (object_listing.isTruncated())
+                                {
+                                        object_listing = client.listNextBatchOfObjects(object_listing);
+                                }
+                                else
+                                        break;
+                        }
+
+
+                } catch (Exception e)
+                {
+                        System.out.println(e.getMessage());
+                }
+        }
+
+```
 
 3. ###
 4. ### 
