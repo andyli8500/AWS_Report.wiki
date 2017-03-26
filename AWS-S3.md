@@ -28,6 +28,7 @@ bucket[/prefix]/AWSLogs/aws-account-id/elasticloadbalancing/region/yyyy/mm/dd/aw
 aws s3 ls s3://jiaxi-training --recursive --human-readable --summarize
 ```
 2. ### Write a Java program to delete all the test objects in your S3 bucket (without deleting the bucket itself)
+Edit the following function into the previous `TestS3.java`.
 ```
 public void deleteObjects(String bucket)
         {
@@ -59,6 +60,10 @@ public void deleteObjects(String bucket)
                 }
         }
 
+```
+Then call the above function in the `main` method, where the args[0] is the name of the bucket you want to delete:
+```
+test.deleteObjects(args[0]);
 ```
 
 3. ###
