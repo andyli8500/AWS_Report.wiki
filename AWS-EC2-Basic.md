@@ -43,7 +43,15 @@ The solution is to associate an IAM Role to your EC2 instance instead of using a
 ## Interact with AWS EC2 Using Python
 Python uses [boto3](http://boto3.readthedocs.io/en/latest/reference/services/ec2.html#EC2.Client.describe_instances) for interacting with EC2 instances.
 
+Add a single line to our `<test.py>` to enable logging for API calls to AWS, as below:
+```
+boto3.set_stream_logger(name='botocore')
+```
+
 ## AWS EC2 SDK for Java
++ [AWS EC2 SDK JAVA](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/index.html)
++ [Logging AWS SDK for Java Calls](http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/java-dg-logging.html)
+
 Install Java Development Kit (JDK):
 ```shell
 $ sudo add-apt-repository ppa:webupd8team/java
@@ -86,4 +94,19 @@ log4j.appender.A1.layout.ConversionPattern=%d [%t] %-5p %c -  %m%n
 # Turn on DEBUG logging in com.amazonaws.request to log
 # a summary of requests/responses with AWS request IDs
 log4j.logger.com.amazonaws.request=DEBUG
+```
+
+## HM
+develop a bash script, a Python script, and a Java application to create an AMI from a running EC2 instance, wait for the AMI to be available, launch an EC2 instance with the newly created AMI, wait for the newly launched EC2 instance to pass 2/2 health checks, then terminate the newly launched EC2 instance. Oh yes your code needs to be running from within the EC2 instance from which you will make the new AMI. :-)
+
+1. Bash script
+```
+```
+
+2. Python script
+```
+```
+
+3. Java
+```
 ```
