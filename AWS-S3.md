@@ -64,7 +64,7 @@ public void deleteObjects(String bucket)
 
 ```
 Then call the above function in the `main` method, where the args[0] is the name of the bucket you want to delete:
-```
+```java
 test.deleteObjects(args[0]);
 ```
 
@@ -72,7 +72,7 @@ Option 2 (recommended): use [deleteObjects](http://docs.aws.amazon.com/AmazonS3/
 
 3. ### Modify the code to limit the end user to upload image files only
 Add the following lines in to the `upload.php` file.
-```
+```php
 <?php
         $server   = $_SERVER['SERVER_ADDR'];
         session_start();
@@ -167,7 +167,7 @@ Add the following lines in to the `upload.php` file.
                     
 ```
 To display the image uploaded, put the following / make the following changes:
-```
+```php
 if (isset($_FILES["fileToUpload"]))
                 {
                         save_upload_to_s3($s3, $_FILES["fileToUpload"], $bucket);
