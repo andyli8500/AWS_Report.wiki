@@ -1,4 +1,6 @@
 # AWS S3
++ [AWS CLI for S3](http://docs.aws.amazon.com/cli/latest/reference/s3/)
++ [AWS S3 SDK for Java](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/s3/AmazonS3Client.html)
 
 ## Elastic Load Balancing (ELB)
 A classic Elastic Load Balancer routes each request independently to the registered instance with lowest load.
