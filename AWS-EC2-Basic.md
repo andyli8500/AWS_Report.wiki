@@ -104,7 +104,7 @@ Install `jq` for formalizing the Jason string:
 ```
 $ sudo apt-get install jq
 ```
-Then,
+Then, the `INSTANCEID` is differ on which instance is currently running.
 ```sh
 #!/bin/bash
 
@@ -144,7 +144,70 @@ echo $(aws ec2 terminate-instances --instance-ids $new_id | jq '.TerminatingInst
 ```
 
 2. Python script
-```
+```python
+import boto3
+#boto3.set_stream_logger(name='botocore')
+
+instance_id = 'i-099e44d1f162cdfaa'
+name = 'server1'
+aws_region = 'ap-southeast-2'
+
+# get the instance info 
+client = boto3.client('ec2', aws_region)
+instance_response = client.describe_instances(InstanceIds=[instance_id])
+
+for resp in instance_response['Reservations']:
+    for instance in resp['Instances']:
+        keyname = instance['KeyName']
+
+        for security in instance['SecurityGroups']:
+            security_group = security['GroupId']
+            break
+        break
+    break
+
+# type of instance
+instance_type = 't2.micro'
+
+# create image
+print 'creating ami...'
+create = client.create_image(
+    InstanceId=instance_id,
+    Name=name,
+    NoReboot=True
+)
+
+ami_id = create['ImageId']
+print 'ami id:', ami_id
+
+# wait for image availability
+print 'waiting for availability'
+available_waiter = client.get_waiter('image_available')
+available_waiter.wait(ImageIds=[ami_id])
+
+# run instance
+print 'runing instance...'
+run_instance = client.run_instances(
+    ImageId=ami_id,
+    MinCount=1,
+    MaxCount=1,
+    KeyName=keyname,
+    SecurityGroupIds=[security_group],
+    InstanceType=instance_type
+)
+new_instance_id = run_instance['Instances'][-1]['InstanceId']
+print 'new running instance id:', new_instance_id
+
+# check status
+print 'checking status...'
+status_waiter = client.get_waiter('instance_status_ok')
+status_waiter.wait(InstanceIds=[new_instance_id])
+
+# terminate instance after checks passed
+print 'terminating...'
+terminate_response = client.terminate_instances(InstanceIds=[new_instance_id])
+for resp in  terminate_response['TerminatingInstances']:
+    print resp['CurrentState']['Name']
 ```
 
 3. Java
