@@ -178,4 +178,4 @@ if (isset($_FILES["fileToUpload"]))
                         echo '<img src="' . $img . '" \>';
                 }
 ```
-4. ### 
+4. ### How do you resolve the session synchronization issue on different EC2 instances (if not enabling sticky sessions on the ELB)
