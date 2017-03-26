@@ -100,7 +100,47 @@ log4j.logger.com.amazonaws.request=DEBUG
 develop a bash script, a Python script, and a Java application to create an AMI from a running EC2 instance, wait for the AMI to be available, launch an EC2 instance with the newly created AMI, wait for the newly launched EC2 instance to pass 2/2 health checks, then terminate the newly launched EC2 instance. Oh yes your code needs to be running from within the EC2 instance from which you will make the new AMI. :-)
 
 1. Bash script
+Install `jq` for formalizing the Jason string:
 ```
+$ sudo apt-get install jq
+```
+Then,
+```sh
+#!/bin/bash
+
+INSTANCEID="i-099e44d1f162cdfaa"
+NAME="server3"
+TYPE="t2.micro"
+
+keyname="$(aws ec2 describe-instances --instance-ids i-099e44d1f162cdfaa | jq '.Reservations[] | .Instances[] | .KeyName')"
+keyname=${keyname:1:-1}
+
+security="$(aws ec2 describe-instances --instance-ids i-099e44d1f162cdfaa | jq '.Reservations[] | .Instances[] | .SecurityGroups[] | .GroupId')"
+security=${security:1:-1}
+
+# create image
+ami="$(aws ec2 create-image --instance-id "$INSTANCEID" --name "$NAME" --no-reboot)"
+ami_id="$(echo $ami | jq .ImageId)"
+ami_id=${ami_id:1:-1}  # get rid of \"s
+echo $ami_id
+
+# check availability
+echo "checking availability..."
+aws ec2 wait image-available --image-ids $ami_id
+
+echo "running instance..."
+new=$(aws ec2 run-instances --image-id $ami_id --count 1 --instance-type $TYPE --key-name $keyname --security-group-ids $security)
+
+new_id=$(echo $new | jq '.Instances[] | .InstanceId')
+new_id=${new_id:1:-1}
+echo $new_id
+
+echo "checking new instance status..."
+aws ec2 wait instance-status-ok --instance-ids $new_id
+echo "passed"
+
+echo "terminating new instance..."
+echo $(aws ec2 terminate-instances --instance-ids $new_id | jq '.TerminatingInstances[] | .CurrentState | .Name')
 ```
 
 2. Python script
