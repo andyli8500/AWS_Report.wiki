@@ -21,12 +21,12 @@ sudo swapoff -a
 sudo swapon -a
 ```
 
-### Set when to trigger swappiness
+### When to trigger swappiness
 The following line displays when starting using swap
 ```
 cat /proc/sys/vm/swappiness
 ```
-The default value is `60` which means when the RAM usage is hitting `60%`, the swap will be in use.
+The default value is `60` which means when the RAM usage is hitting `40%` (60% left), the swap will be in use.
 
 To change this limit, add/change the following line in `/etc/sysctl.conf`, and reboot the instance:
 ```
